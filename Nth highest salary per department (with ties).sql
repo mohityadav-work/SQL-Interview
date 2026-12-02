@@ -53,13 +53,14 @@ VALUES
 
 with ranked as
 (select
-d.dept_name, e.salary , dense_rank() over(partition by d.dept_name order by e.salary desc) as rnk
+dept_id, salary , dense_rank() over(partition by dept_id order by salary desc) as rnk
 
 from 
-   employees e 
-       join departments d on e.dept_id = d.dept_id)
+   employees )
+       
 
-select distinct dept_name, salary
-from ranked
-where rnk = 2
+select distinct d.dept_name, r.salary
+from departments d
+left join ranked r on d.dept_id = r.dept_id
+and r.rnk = 2 
 ;
